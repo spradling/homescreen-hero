@@ -21,6 +21,7 @@ import CollectionDetailPage from "./pages/CollectionDetailPage";
 import CollectionsPage from "./pages/CollectionsPage";
 import ToolsPage from "./pages/ToolsPage";
 import UserLandingPage from "./pages/UserLandingPage";
+import HomescreenEditorMockup from "./pages/HomescreenEditorMockup";
 
 
 const router = createBrowserRouter([
@@ -31,6 +32,10 @@ const router = createBrowserRouter([
   {
     path: "/quick-start",
     element: <QuickStartPage />,
+  },
+  {
+    path: "/mockup/homescreen-editor",
+    element: <HomescreenEditorMockup />,
   },
   {
     path: "/user",
