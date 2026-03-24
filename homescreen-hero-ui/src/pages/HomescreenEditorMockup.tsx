@@ -95,9 +95,19 @@ export default function HomescreenEditorMockup() {
       <div className="fixed inset-0 bg-gradient-to-b from-[#1f1f1f] via-[#242424] to-[#1a1a1a] pointer-events-none" />
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center py-8 px-4">
-        {/* Toolbar */}
-        <div className="w-full max-w-5xl mb-6">
+      <div className="relative z-10 flex flex-col items-center py-12 px-4">
+        {/* Page Title */}
+        <div className="w-full max-w-5xl mb-8 text-center">
+          <h1 className="text-3xl font-bold text-white tracking-tight">
+            Homescreen Editor
+          </h1>
+          <p className="mt-2 text-gray-400 text-base">
+            Design and arrange your Plex homescreen.
+          </p>
+        </div>
+
+        {/* Controls Bar */}
+        <div className="w-full max-w-5xl mb-4">
           <div className="flex items-center justify-between gap-4 bg-[#282828]/90 backdrop-blur-sm border border-white/5 rounded-xl px-4 py-3">
             {/* Left: Mode toggle */}
             <div className="flex items-center gap-2">
