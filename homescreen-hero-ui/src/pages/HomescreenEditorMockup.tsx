@@ -90,24 +90,24 @@ export default function HomescreenEditorMockup() {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-white font-sans">
-      {/* Background subtle gradient */}
-      <div className="fixed inset-0 bg-gradient-to-b from-[#0a0a0c] via-[#0d0d10] to-[#0a0a0c] pointer-events-none" />
+    <div className="min-h-screen bg-[#1f1f1f] text-white font-sans">
+      {/* Background subtle gradient - Plex dark gray */}
+      <div className="fixed inset-0 bg-gradient-to-b from-[#1f1f1f] via-[#242424] to-[#1a1a1a] pointer-events-none" />
 
       {/* Main content */}
       <div className="relative z-10 flex flex-col items-center py-8 px-4">
         {/* Toolbar */}
         <div className="w-full max-w-5xl mb-6">
-          <div className="flex items-center justify-between gap-4 bg-[#141418]/80 backdrop-blur-sm border border-white/5 rounded-xl px-4 py-3">
+          <div className="flex items-center justify-between gap-4 bg-[#282828]/90 backdrop-blur-sm border border-white/5 rounded-xl px-4 py-3">
             {/* Left: Mode toggle */}
             <div className="flex items-center gap-2">
-              <div className="flex bg-[#1a1a1f] rounded-lg p-1">
+              <div className="flex bg-[#1a1a1a] rounded-lg p-1">
                 <button
                   onClick={() => setMode("homescreen")}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                     mode === "homescreen"
-                      ? "bg-[#2563eb] text-white"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-[#e5a00d] text-black"
+                      : "text-gray-400 hover:text-white"
                   }`}
                 >
                   Homescreen
@@ -116,8 +116,8 @@ export default function HomescreenEditorMockup() {
                   onClick={() => setMode("recommendations")}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                     mode === "recommendations"
-                      ? "bg-[#2563eb] text-white"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-[#e5a00d] text-black"
+                      : "text-gray-400 hover:text-white"
                   }`}
                 >
                   Recommendations
@@ -130,7 +130,7 @@ export default function HomescreenEditorMockup() {
                   <select
                     value={selectedLibrary}
                     onChange={(e) => setSelectedLibrary(e.target.value)}
-                    className="appearance-none bg-[#1a1a1f] border border-white/10 rounded-lg px-4 py-2 pr-10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]/50"
+                    className="appearance-none bg-[#1a1a1a] border border-white/10 rounded-lg px-4 py-2 pr-10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#e5a00d]/50"
                   >
                     {MOCK_LIBRARIES.map((lib) => (
                       <option key={lib} value={lib}>
@@ -138,7 +138,7 @@ export default function HomescreenEditorMockup() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                 </div>
               )}
             </div>
@@ -147,8 +147,8 @@ export default function HomescreenEditorMockup() {
             <button
               className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-all ${
                 hasUnsavedChanges
-                  ? "bg-[#2563eb] hover:bg-[#1d4ed8] text-white"
-                  : "bg-[#1a1a1f] text-slate-500 cursor-not-allowed"
+                  ? "bg-[#e5a00d] hover:bg-[#cc8f0c] text-black"
+                  : "bg-[#1a1a1a] text-gray-500 cursor-not-allowed"
               }`}
             >
               <RefreshCw className="w-4 h-4" />
@@ -163,27 +163,27 @@ export default function HomescreenEditorMockup() {
         {/* TV Frame Container */}
         <div className="relative w-full max-w-5xl">
           {/* Ambient glow behind TV */}
-          <div className="absolute inset-0 -z-10 blur-3xl opacity-30">
-            <div className="absolute inset-x-[10%] inset-y-[5%] bg-gradient-to-b from-[#2563eb]/20 via-[#1e40af]/10 to-transparent rounded-3xl" />
+          <div className="absolute inset-0 -z-10 blur-3xl opacity-20">
+            <div className="absolute inset-x-[10%] inset-y-[5%] bg-gradient-to-b from-[#e5a00d]/20 via-[#e5a00d]/5 to-transparent rounded-3xl" />
           </div>
 
           {/* TV Bezel */}
-          <div className="relative bg-[#0f0f12] rounded-2xl border border-[#1a1a1f] shadow-2xl">
+          <div className="relative bg-[#181818] rounded-2xl border border-[#2a2a2a] shadow-2xl">
             {/* Top bezel highlight */}
             <div className="absolute top-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
             {/* Inner bezel */}
             <div className="p-3">
-              {/* Screen */}
-              <div className="relative bg-[#0d0d10] rounded-lg overflow-hidden">
+              {/* Screen - Plex background */}
+              <div className="relative bg-[#1f1f1f] rounded-lg overflow-hidden">
                 {/* Vignette effect */}
                 <div className="absolute inset-0 pointer-events-none z-20">
-                  <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.5)]" />
+                  <div className="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.3)]" />
                 </div>
 
                 {/* Screen content */}
                 <div className="relative z-10 p-6 space-y-4">
-                  {/* Header bar */}
+                  {/* Header bar - Plex style */}
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded bg-[#e5a00d] flex items-center justify-center">
@@ -191,10 +191,10 @@ export default function HomescreenEditorMockup() {
                       </div>
                       <span className="text-lg font-semibold text-white/90">Home</span>
                     </div>
-                    <div className="flex items-center gap-4 text-sm text-slate-500">
+                    <div className="flex items-center gap-4 text-sm text-gray-500">
                       <span>Search</span>
                       <span>Library</span>
-                      <div className="w-8 h-8 rounded-full bg-slate-700" />
+                      <div className="w-8 h-8 rounded-full bg-[#3d3d3d]" />
                     </div>
                   </div>
 
@@ -218,12 +218,12 @@ export default function HomescreenEditorMockup() {
                                   hoveredRow === row.id ? "opacity-100" : "opacity-0"
                                 }`}
                               >
-                                <GripVertical className="w-5 h-5 text-slate-500 cursor-grab" />
+                                <GripVertical className="w-5 h-5 text-gray-500 cursor-grab" />
                               </div>
-                              <h3 className="text-sm font-medium text-white/80">
+                              <h3 className="text-sm font-medium text-white/90">
                                 {row.collection.title}
                               </h3>
-                              <span className="text-xs text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded">
+                              <span className="text-xs text-gray-400 bg-[#2a2a2a] px-2 py-0.5 rounded">
                                 {row.collection.library}
                               </span>
                               {/* Delete button - visible on hover */}
@@ -240,7 +240,7 @@ export default function HomescreenEditorMockup() {
                               {row.posters.map((poster, i) => (
                                 <div
                                   key={i}
-                                  className="flex-shrink-0 w-28 aspect-[2/3] rounded-lg overflow-hidden bg-slate-800"
+                                  className="flex-shrink-0 w-28 aspect-[2/3] rounded-md overflow-hidden bg-[#2a2a2a] hover:ring-2 hover:ring-[#e5a00d] transition-all cursor-pointer"
                                 >
                                   <img
                                     src={poster}
@@ -250,7 +250,7 @@ export default function HomescreenEditorMockup() {
                                 </div>
                               ))}
                               {/* Fade out indicator */}
-                              <div className="flex-shrink-0 w-12 bg-gradient-to-r from-transparent to-[#0d0d10]" />
+                              <div className="flex-shrink-0 w-12 bg-gradient-to-r from-transparent to-[#1f1f1f]" />
                             </div>
                           </div>
                         )}
@@ -266,15 +266,15 @@ export default function HomescreenEditorMockup() {
                                   hoveredRow === row.id ? "opacity-100" : "opacity-0"
                                 }`}
                               >
-                                <GripVertical className="w-5 h-5 text-slate-500 cursor-grab" />
+                                <GripVertical className="w-5 h-5 text-gray-500 cursor-grab" />
                               </div>
-                              <h3 className="text-sm font-medium text-white/80">
+                              <h3 className="text-sm font-medium text-white/90">
                                 {row.group.name}
                               </h3>
-                              <span className="text-xs text-[#2563eb] bg-[#2563eb]/10 px-2 py-0.5 rounded">
+                              <span className="text-xs text-[#e5a00d] bg-[#e5a00d]/15 px-2 py-0.5 rounded">
                                 Group
                               </span>
-                              <span className="text-xs text-slate-500">
+                              <span className="text-xs text-gray-500">
                                 {row.group.rotationInfo}
                               </span>
                               {/* Delete button - visible on hover */}
@@ -291,14 +291,14 @@ export default function HomescreenEditorMockup() {
                               {row.group.collections.map((col, i) => (
                                 <div
                                   key={i}
-                                  className="flex-shrink-0 w-24 aspect-[2/3] rounded-lg overflow-hidden bg-slate-800 relative group/thumb"
+                                  className="flex-shrink-0 w-24 aspect-[2/3] rounded-md overflow-hidden bg-[#2a2a2a] relative group/thumb hover:ring-2 hover:ring-[#e5a00d] transition-all cursor-pointer"
                                 >
                                   <img
                                     src={col.thumb}
                                     alt=""
-                                    className="w-full h-full object-cover opacity-70"
+                                    className="w-full h-full object-cover opacity-80"
                                   />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                                   <span className="absolute bottom-2 left-2 right-2 text-xs text-white/90 truncate">
                                     {col.title}
                                   </span>
@@ -312,9 +312,9 @@ export default function HomescreenEditorMockup() {
                         {row.type === "add" && (
                           <button
                             onClick={() => setShowPicker(true)}
-                            className="w-full py-8 border-2 border-dashed border-slate-700/50 rounded-xl hover:border-[#2563eb]/50 hover:bg-[#2563eb]/5 transition-all group/add"
+                            className="w-full py-8 border-2 border-dashed border-[#3d3d3d] rounded-xl hover:border-[#e5a00d]/50 hover:bg-[#e5a00d]/5 transition-all group/add"
                           >
-                            <div className="flex items-center justify-center gap-2 text-slate-500 group-hover/add:text-[#2563eb]">
+                            <div className="flex items-center justify-center gap-2 text-gray-500 group-hover/add:text-[#e5a00d]">
                               <Plus className="w-5 h-5" />
                               <span className="text-sm font-medium">Add collection or group</span>
                             </div>
@@ -335,7 +335,7 @@ export default function HomescreenEditorMockup() {
 
           {/* TV Stand */}
           <div className="flex justify-center mt-1">
-            <div className="w-48 h-3 bg-gradient-to-b from-[#1a1a1f] to-[#0f0f12] rounded-b-lg" />
+            <div className="w-48 h-3 bg-gradient-to-b from-[#2a2a2a] to-[#1a1a1a] rounded-b-lg" />
           </div>
         </div>
       </div>
@@ -350,7 +350,7 @@ export default function HomescreenEditorMockup() {
           />
 
           {/* Modal */}
-          <div className="relative bg-[#141418] border border-white/10 rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden shadow-2xl">
+          <div className="relative bg-[#282828] border border-white/10 rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-white/5">
               <h2 className="text-lg font-semibold">Add to Homescreen</h2>
@@ -358,18 +358,18 @@ export default function HomescreenEditorMockup() {
                 onClick={() => setShowPicker(false)}
                 className="p-2 rounded-lg hover:bg-white/5 transition-colors"
               >
-                <X className="w-5 h-5 text-slate-400" />
+                <X className="w-5 h-5 text-gray-400" />
               </button>
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-1 p-2 mx-4 mt-4 bg-[#1a1a1f] rounded-lg w-fit">
+            <div className="flex gap-1 p-2 mx-4 mt-4 bg-[#1a1a1a] rounded-lg w-fit">
               <button
                 onClick={() => setPickerTab("collections")}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                   pickerTab === "collections"
-                    ? "bg-[#2563eb] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#e5a00d] text-black"
+                    : "text-gray-400 hover:text-white"
                 }`}
               >
                 Collections
@@ -378,8 +378,8 @@ export default function HomescreenEditorMockup() {
                 onClick={() => setPickerTab("groups")}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                   pickerTab === "groups"
-                    ? "bg-[#2563eb] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#e5a00d] text-black"
+                    : "text-gray-400 hover:text-white"
                 }`}
               >
                 Groups
@@ -389,13 +389,13 @@ export default function HomescreenEditorMockup() {
             {/* Search */}
             <div className="p-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                 <input
                   type="text"
                   placeholder={`Search ${pickerTab}...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-[#1a1a1f] border border-white/10 rounded-lg pl-10 pr-4 py-3 text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563eb]/50"
+                  className="w-full bg-[#1a1a1a] border border-white/10 rounded-lg pl-10 pr-4 py-3 text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#e5a00d]/50"
                 />
               </div>
             </div>
@@ -407,9 +407,9 @@ export default function HomescreenEditorMockup() {
                   {MOCK_COLLECTIONS.map((col, i) => (
                     <button
                       key={i}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-[#1a1a1f] hover:bg-[#222228] border border-white/5 hover:border-[#2563eb]/30 transition-all text-left group"
+                      className="flex items-center gap-3 p-3 rounded-xl bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-white/5 hover:border-[#e5a00d]/30 transition-all text-left group"
                     >
-                      <div className="w-12 h-18 rounded-lg overflow-hidden flex-shrink-0 bg-slate-800">
+                      <div className="w-12 h-18 rounded-md overflow-hidden flex-shrink-0 bg-[#3d3d3d]">
                         <img
                           src={col.thumb}
                           alt=""
@@ -417,12 +417,12 @@ export default function HomescreenEditorMockup() {
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate group-hover:text-[#2563eb]">
+                        <p className="text-sm font-medium text-white truncate group-hover:text-[#e5a00d]">
                           {col.title}
                         </p>
-                        <p className="text-xs text-slate-500">{col.library}</p>
+                        <p className="text-xs text-gray-500">{col.library}</p>
                       </div>
-                      <Plus className="w-5 h-5 text-slate-500 group-hover:text-[#2563eb] opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <Plus className="w-5 h-5 text-gray-500 group-hover:text-[#e5a00d] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </button>
                   ))}
                 </div>
@@ -433,20 +433,20 @@ export default function HomescreenEditorMockup() {
                   {MOCK_GROUPS.map((group, i) => (
                     <button
                       key={i}
-                      className="flex items-center gap-4 w-full p-4 rounded-xl bg-[#1a1a1f] hover:bg-[#222228] border border-white/5 hover:border-[#2563eb]/30 transition-all text-left group"
+                      className="flex items-center gap-4 w-full p-4 rounded-xl bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-white/5 hover:border-[#e5a00d]/30 transition-all text-left group"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-[#2563eb]/10 flex items-center justify-center">
-                        <div className="w-5 h-5 rounded bg-[#2563eb]/50" />
+                      <div className="w-10 h-10 rounded-lg bg-[#e5a00d]/15 flex items-center justify-center">
+                        <div className="w-5 h-5 rounded bg-[#e5a00d]/50" />
                       </div>
                       <div className="flex-1">
-                        <p className="text-sm font-medium text-white group-hover:text-[#2563eb]">
+                        <p className="text-sm font-medium text-white group-hover:text-[#e5a00d]">
                           {group.name}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-gray-500">
                           {group.collectionsCount} collections
                         </p>
                       </div>
-                      <Plus className="w-5 h-5 text-slate-500 group-hover:text-[#2563eb] opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <Plus className="w-5 h-5 text-gray-500 group-hover:text-[#e5a00d] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </button>
                   ))}
                 </div>
